@@ -1,66 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        #pallina{
-            width: 120px;
-            height: 120px;
-            background-color: grey;
-            border-radius: 50%;
-            margin: 20px auto;
-            transition: background-color 0.3s ease;
+<style>
 
+.pallina{
+width:100px;
+height:100px;
+border-radius:50%;
+background-color:lightgray;
+display:inline-block;
+margin:10px;
+}
 
-
-
-        }
-        #numero{
-            color: blue;
-            font-size: large;
-        }
-
-
-    </style>
+</style>
 </head>
+
 <body>
-    <p>Genero un numero casuale tra 1 e 90</p>
-    <button onclick="generatoreCasuale()" >Genero il numero</button>
-    <div id="numero">----</div>
 
+<div id="p1" class="pallina"></div>
+<div id="p2" class="pallina"></div>
+<div id="p3" class="pallina"></div>
 
-    <div id="pallina"></div>
-    <script>
-        // 1) se il numero casuale generato è <= 45  scrivo in console rosso
-        // else scrivo blu
-        function generatoreCasuale(){
-        let numerocasuale=Math.floor(Math.random()*90)+1;
-        let elemento=document.getElementById("numero");
-        let pallina=document.getElementById("pallina");
-        elemento.innerHTML=numerocasuale;
-         if (numerocasuale<=45)
-            {  // eseguo questo codice se il test dell'if è vero
-                pallina.style.backgroundColor="blue";
-            }
-         else
-            {  // eseguo questo codice se il test dell'if è falso
-              pallina.style.backgroundColor="red";
-            }
+<br><br>
 
+<button onclick="genera()">Genera numeri</button>
 
+<p id="numeri"></p>
 
+<script>
 
-        }
+function genera(){
 
+let n1 = Math.floor(Math.random()*90);
+let n2 = Math.floor(Math.random()*90);
+let n3 = Math.floor(Math.random()*90);
 
-        //2) creo una pallina che diventa rossa o blue come sopra
-       
-    </script>
+document.getElementById("numeri").innerHTML =
+"Numeri: " + n1 + " , " + n2 + " , " + n3;
 
+colora("p1", n1);
+colora("p2", n2);
+colora("p3", n3);
 
+}
 
+function colora(id, numero){
+
+if(numero < 30){
+document.getElementById(id).style.backgroundColor = "blue";
+}
+else if(numero >= 30 && numero < 60){
+document.getElementById(id).style.backgroundColor = "green";
+}
+else{
+document.getElementById(id).style.backgroundColor = "red";
+}
+
+}
+
+</script>
 
 </body>
 </html>
